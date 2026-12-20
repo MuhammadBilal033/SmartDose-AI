@@ -1,0 +1,92 @@
+Synthetic classroom dataset only
+Training: (429, 3)
+Testing: (144, 3)
+Accuracy: 95.14%
+
+              precision    recall  f1-score   support
+
+         Low       0.95      1.00      0.97        18
+      Medium       0.98      0.90      0.94        63
+        High       0.93      0.98      0.95        63
+
+    accuracy                           0.95       144
+   macro avg       0.95      0.96      0.96       144
+weighted avg       0.95      0.95      0.95       144
+
+Learned rules:
+|--- days_with_missed_doses <= 3.50
+|   |--- days_with_missed_doses <= 2.50
+|   |   |--- missed_doses <= 0.50
+|   |   |   |--- class: Low
+|   |   |--- missed_doses >  0.50
+|   |   |   |--- class: Low
+|   |--- days_with_missed_doses >  2.50
+|   |   |--- missed_doses <= 6.50
+|   |   |   |--- daily_doses <= 2.50
+|   |   |   |   |--- class: Medium
+|   |   |   |--- daily_doses >  2.50
+|   |   |   |   |--- missed_doses <= 5.50
+|   |   |   |   |   |--- daily_doses <= 3.50
+|   |   |   |   |   |   |--- class: Low
+|   |   |   |   |   |--- daily_doses >  3.50
+|   |   |   |   |   |   |--- class: Low
+|   |   |   |   |--- missed_doses >  5.50
+|   |   |   |   |   |--- class: Low
+|   |   |--- missed_doses >  6.50
+|   |   |   |--- missed_doses <= 9.50
+|   |   |   |   |--- class: Medium
+|   |   |   |--- missed_doses >  9.50
+|   |   |   |   |--- class: Medium
+|--- days_with_missed_doses >  3.50
+|   |--- days_with_missed_doses <= 8.50
+|   |   |--- missed_doses <= 27.50
+|   |   |   |--- missed_doses <= 24.50
+|   |   |   |   |--- days_with_missed_doses <= 7.50
+|   |   |   |   |   |--- days_with_missed_doses <= 6.50
+|   |   |   |   |   |   |--- class: Medium
+|   |   |   |   |   |--- days_with_missed_doses >  6.50
+|   |   |   |   |   |   |--- class: Medium
+|   |   |   |   |--- days_with_missed_doses >  7.50
+|   |   |   |   |   |--- missed_doses <= 17.00
+|   |   |   |   |   |   |--- class: Medium
+|   |   |   |   |   |--- missed_doses >  17.00
+|   |   |   |   |   |   |--- class: Medium
+|   |   |   |--- missed_doses >  24.50
+|   |   |   |   |--- days_with_missed_doses <= 6.50
+|   |   |   |   |   |--- class: Medium
+|   |   |   |   |--- days_with_missed_doses >  6.50
+|   |   |   |   |   |--- class: High
+|   |   |--- missed_doses >  27.50
+|   |   |   |--- days_with_missed_doses <= 6.50
+|   |   |   |   |--- class: Medium
+|   |   |   |--- days_with_missed_doses >  6.50
+|   |   |   |   |--- missed_doses <= 29.00
+|   |   |   |   |   |--- daily_doses <= 5.50
+|   |   |   |   |   |   |--- class: High
+|   |   |   |   |   |--- daily_doses >  5.50
+|   |   |   |   |   |   |--- class: High
+|   |   |   |   |--- missed_doses >  29.00
+|   |   |   |   |   |--- class: High
+|   |--- days_with_missed_doses >  8.50
+|   |   |--- missed_doses <= 14.50
+|   |   |   |--- days_with_missed_doses <= 9.50
+|   |   |   |   |--- daily_doses <= 3.50
+|   |   |   |   |   |--- class: High
+|   |   |   |   |--- daily_doses >  3.50
+|   |   |   |   |   |--- missed_doses <= 10.50
+|   |   |   |   |   |   |--- class: Medium
+|   |   |   |   |   |--- missed_doses >  10.50
+|   |   |   |   |   |   |--- class: Medium
+|   |   |   |--- days_with_missed_doses >  9.50
+|   |   |   |   |--- missed_doses <= 11.50
+|   |   |   |   |   |--- class: High
+|   |   |   |   |--- missed_doses >  11.50
+|   |   |   |   |   |--- class: High
+|   |   |--- missed_doses >  14.50
+|   |   |   |--- days_with_missed_doses <= 9.50
+|   |   |   |   |--- missed_doses <= 18.50
+|   |   |   |   |   |--- class: High
+|   |   |   |   |--- missed_doses >  18.50
+|   |   |   |   |   |--- class: High
+|   |   |   |--- days_with_missed_doses >  9.50
+|   |   |   |   |--- class: High

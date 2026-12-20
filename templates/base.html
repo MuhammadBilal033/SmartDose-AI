@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="{{ patient.theme if patient else 'light' }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>{% block title %}SmartDose AI{% endblock %} · SmartDose AI</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/app.css') }}">
+<script defer src="{{ url_for('static',filename='js/app.js') }}"></script>
+</head>
+<body class="{{ 'signed-in' if patient else 'guest' }}"
+{% if patient %} data-voice="{{ patient.voice }}" data-voice-name="{{ patient.voice_name }}" data-ring="{{ patient.ringtone }}" data-audio-base="{{ url_for('static',filename='audio/') }}" {% endif %}>
+{% if patient %}
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">✚</span><span>SmartDose<span class="brand-ai"> AI</span><small>Medication manager</small></span></a>
+<nav aria-label="Main navigation">
+<div class="nav-group">WORKSPACE</div>
+{% for url,label,icon in [('dashboard','Overview','▦'),('add_medicine','Add medicine','✚'),('prescription','Scan prescription','▤'),('alarms','Reminders','◷'),('history','Medication history','↺'),('risk','AI risk predictor','◇')] %}
+<a href="{{ url_for(url) }}" class="{{ 'current' if request.endpoint==url else '' }}"><span class="nav-icon" aria-hidden="true">{{ icon }}</span>{{ label }}</a>
+{% endfor %}
+<div class="nav-group secondary-nav">ACCOUNT</div>
+<a href="{{ url_for('profile') }}" class="{{ 'current' if request.endpoint=='profile' else '' }}"><span class="nav-icon">◎</span>My profile</a>
+<a href="{{ url_for('settings') }}" class="{{ 'current' if request.endpoint=='settings' else '' }}"><span class="nav-icon">⚙</span>Settings</a>
+</nav>
+<div class="sidebar-bottom"><div class="mini-profile"><span class="avatar">{{ patient.name[0]|upper }}</span><div><strong>{{ patient.name }}</strong><small>{{ patient.email }}</small></div></div>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="signout" type="submit">↪ &nbsp; Sign out</button></form></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><button class="mobile-menu icon-button" type="button" id="menu-toggle" aria-label="Toggle navigation">☰</button><span class="topbar-label">Your health, organized.</span><div class="topbar-right"><button id="enable-audio" class="outline small" type="button">Enable alarm sound</button><a href="{{ url_for('profile') }}" class="avatar" aria-label="My profile">{{ patient.name[0]|upper }}</a></div></header>
+<main class="main">
+{% else %}
+<main class="auth-wrap">
+{% endif %}
+{% for category,message in get_flashed_messages(with_categories=true) %}<div class="flash {{ category }}" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+{% if patient %}
+<footer class="footer">SmartDose AI · Air University · Academic prototype, not medical advice.</footer>
+</div>
+<dialog id="alarm-dialog">
+<div class="alarm-bell">◷</div><h2>It's medicine time</h2><div class="muted">Aap ki medicine ka time ho gaya hai.</div>
+<h3 id="alarm-name"></h3><p id="alarm-details"></p><p id="alarm-error" role="alert" class="danger-text"></p>
+<div class="alarm-buttons"><button type="button" class="primary" data-dose-action="Taken">✓ Taken</button><button type="button" class="outline" data-dose-action="Snoozed">Snooze 5 min</button><button type="button" class="danger-outline" data-dose-action="Missed">Missed</button></div>
+<button class="text-button" id="play-current" type="button">▶ Play reminder</button><button class="text-button" id="silence-alarm" type="button">Silence sound</button>
+</dialog>
+{% endif %}
+</body>
+</html>

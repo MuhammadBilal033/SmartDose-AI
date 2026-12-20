@@ -1,0 +1,8 @@
+Flask>=3.0,<4
+pandas==2.2.3
+numpy>=1.26,<3
+scikit-learn==1.8.0
+joblib>=1.4,<2
+matplotlib>=3.8,<4
+Pillow>=10.4,<14
+APScheduler>=3.10,<4

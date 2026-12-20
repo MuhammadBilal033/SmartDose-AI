@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow teal">{{ now.strftime('%A, %d %B %Y') }}</div><h1>Hello, {{ patient.name.split()[0] }}.</h1><p class="muted">Here's your medication overview for today.</p></div><a class="primary button" href="{{ url_for('add_medicine') }}">＋ Add medicine</a></div>
+<div class="stats-grid">
+{% for key,title,icon,color in [('total','Active medicines','✚','teal'),('upcoming','Pending / snoozed','◷','blue'),('taken','Taken today','✓','green'),('missed','Missed / unconfirmed','!','orange')] %}
+<div class="stat-card"><span class="stat-icon {{ color }}">{{ icon }}</span><div class="muted">{{ title }}</div><strong>{{ stats[key] }}</strong></div>
+{% endfor %}</div>
+<div class="quick-grid">
+<a class="quick-card" href="{{ url_for('add_medicine') }}"><div class="stat-icon teal">✚</div><div><h3>Enter medicine</h3><p>Save verified medicine details.</p></div><span>→</span></a>
+<a class="quick-card" href="{{ url_for('prescription') }}"><div class="stat-icon blue">▤</div><div><h3>Scan prescription</h3><p>Extract text with OCR.</p></div><span>→</span></a>
+<a class="quick-card risk-card" href="{{ url_for('risk') }}"><div class="stat-icon purple">◇</div><div><h3>AI risk predictor</h3><p>Check adherence patterns.</p></div><span>→</span></a>
+</div>
+<section class="panel"><div class="panel-header"><div><h2>Today's schedule</h2><p class="muted small">Times follow this computer's local clock.</p></div><a href="{{ url_for('alarms') }}">Manage alarms →</a></div>
+{% if doses %}
+<div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Scheduled time</th><th>Food instructions</th><th>Status</th><th>Confirm</th></tr></thead><tbody>
+{% for d in doses %}<tr><td><strong>{{ d.name }}</strong><small>{{ d.dosage }}</small></td><td>{{ d.scheduled_at[11:16] }}{% if d.snoozed_until %}<small>Snoozed to {{ d.snoozed_until[11:16] }}</small>{% endif %}</td><td>{{ d.food }}</td><td><span class="status {{ d.status|lower }}">{{ d.status }}</span></td><td>{% if d.status in ['Pending','Snoozed','Unconfirmed'] and d.scheduled_at <= now.isoformat(timespec='seconds') %}<div class="inline-actions"><button type="button" class="small outline" data-record-id="{{ d.id }}" data-record-action="Taken">Taken</button><button type="button" class="small danger-outline" data-record-id="{{ d.id }}" data-record-action="Missed">Missed</button></div>{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><div class="empty-icon">◷</div><h3>No doses scheduled today</h3><p class="muted">Add a medicine and choose your prescribed alarm times.</p><a class="outline button" href="{{ url_for('add_medicine') }}">Set your first reminder</a></div>{% endif %}
+</section>
+<section class="panel"><div class="panel-header"><h2>Your medicines</h2><a href="{{ url_for('history') }}">View history →</a></div>
+{% for m in medicines %}<div class="medicine-row"><span class="stat-icon teal">✚</span><div class="grow"><strong>{{ m.name }}</strong><div class="muted small">{{ m.dosage }} · {{ m.frequency }} dose(s)/day · {{ m.food }}</div><div class="muted small">{{ m.start_date }} → {{ m.end_date }}</div></div><form method="post" action="{{ url_for('archive',mid=m.id) }}" data-confirm="Archive this medicine and cancel future reminders?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="small outline">Archive</button></form></div>{% else %}<p class="muted">Your medicines will appear here after scheduling.</p>{% endfor %}
+</section>
+{% endblock %}

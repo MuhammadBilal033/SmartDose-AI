@@ -1,0 +1,11 @@
+{
+  "sklearn_version": "1.8.0",
+  "accuracy": 0.9513888888888888,
+  "train_count": 429,
+  "test_count": 144,
+  "features": [
+    "daily_doses",
+    "missed_doses",
+    "days_with_missed_doses"
+  ]
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Add medicine{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow teal">STEP 1 OF 2</div><h1>{{ 'Verify prescription details' if scanned else 'Add a medicine' }}</h1><p class="muted">Enter the instructions you have already verified with a qualified professional.</p></div><a class="outline button" href="{{ url_for('prescription') }}">Scan instead</a></div>
+<div class="wide-narrow"><section class="panel"><h2>Medicine details</h2>
+{% if scanned %}<div class="notice">OCR suggestions can be wrong, especially with handwriting. Check every field against the verified prescription.</div><label>Detected text<textarea rows="5" readonly>{{ ocr_text }}</textarea></label>{% endif %}
+<form method="post" action="{{ url_for('add_medicine') }}" class="form-stack">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Medicine name<input name="name" value="{{ form.get('name','') }}" maxlength="120" required placeholder="Verified medicine name"></label>
+<label>Prescribed dosage<input name="dosage" value="{{ form.get('dosage','') }}" maxlength="120" required placeholder="Exactly as prescribed"></label>
+<div class="form-grid"><label>Prescribed doses per day<input name="frequency" type="number" min="1" max="6" value="{{ form.get('frequency','') }}" required placeholder="1–6"></label>
+<label>Food instructions<select name="food">{% for f in food_choices %}<option{{ ' selected' if form.get('food')==f else '' }}>{{ f }}</option>{% endfor %}</select></label></div>
+<div class="form-grid"><label>Treatment start date<input type="date" name="start_date" min="{{ today }}" value="{{ form.get('start_date',today) }}" required></label><label>Treatment duration (days)<input type="number" name="duration" min="1" max="365" value="{{ form.get('duration','') }}" required placeholder="As prescribed"></label></div>
+<label class="check"><input type="checkbox" name="verified" required> I have verified the medicine, dose, frequency and instructions.</label>
+<button class="primary" type="submit">Continue to alarm scheduling →</button>
+</form></section><section class="panel support-panel"><div class="stat-icon teal">✓</div><h2>Confirm before scheduling</h2><p class="muted">Dosage strength does not tell us how many times you should take a medicine. Enter the frequency separately.</p><p class="muted">Do not change your prescription based on the app.</p><hr><a href="{{ url_for('risk') }}">Open AI risk predictor →</a></section></div>
+{% endblock %}

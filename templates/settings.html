@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Settings</h1><p class="muted">Personalize alarms, appearance and caregiver notifications.</p></div></div>
+<form method="post" class="settings-grid form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<section class="panel"><h2>Sound & voice</h2><label>Voice preference<select id="voice-preference" name="voice"><option value="female" {{ 'selected' if patient.voice=='female' else '' }}>Female voice</option><option value="male" {{ 'selected' if patient.voice=='male' else '' }}>Male voice</option></select></label>
+<label>Installed voice (optional)<select name="voice_name" id="voice-name" data-saved="{{ patient.voice_name }}"><option value="">Bundled male/female prompt (automatic)</option></select></label><p class="small muted">Both male and female offline voice prompts are included. Urdu/Hindi system voices are preferred when available; choose an installed voice for dynamic names and doses.</p>
+<label>Alarm ringtone<select name="ringtone" id="ringtone">{% for ring in ['gentle','chime','bright'] %}<option value="{{ ring }}" {{ 'selected' if patient.ringtone==ring else '' }}>{{ ring|title }}</option>{% endfor %}</select></label>
+<button type="button" id="preview-alarm" class="outline">▶ Preview ringtone & voice</button><p class="muted small" id="voice-info" role="status"></p>
+<label>Appearance<select name="theme" id="theme-choice"><option value="light" {{ 'selected' if patient.theme=='light' else '' }}>Light mode</option><option value="dark" {{ 'selected' if patient.theme=='dark' else '' }}>Dark mode</option></select></label></section>
+<section class="panel"><h2>Caregiver notifications</h2><p class="muted small">Tell a trusted contact if doses are missed or remain unconfirmed.</p>
+<label>Caregiver name<input name="caregiver_name" maxlength="80" value="{{ patient.caregiver_name }}"></label><label>Caregiver email<input type="email" name="caregiver_email" maxlength="150" value="{{ patient.caregiver_email }}"></label>
+<div class="form-grid"><label>Alert after # doses<input type="number" name="alert_after" min="1" max="10" value="{{ patient.alert_after }}" required></label><label>Unconfirmed after (min)<input type="number" name="grace_minutes" min="5" max="120" value="{{ patient.grace_minutes }}" required></label></div>
+<label class="check"><input type="checkbox" name="caregiver_consent" {{ 'checked' if patient.caregiver_consent else '' }}> I consent to sending missed/unconfirmed-dose alerts to this caregiver.</label><div class="notice">{{ 'SMTP credentials detected; delivery requires valid credentials and a running server.' if smtp_ready else 'Email is not configured. Follow the optional Gmail SMTP instructions in README.' }}</div></section>
+<div class="settings-save"><button class="primary" type="submit">Save settings</button></div></form>
+<section class="panel"><h2>Notification history</h2>{% for alert in alerts %}<div class="medicine-row"><span class="status taken">{{ alert.status }}</span><div>Alert for dose #{{ alert.dose_id }}<small class="muted">{{ alert.sent_at.replace('T',' ') }}</small></div></div>{% else %}<p class="muted">No caregiver alerts have been sent.</p>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+test_all_screens_render (test_app.SmartDoseTest.test_all_screens_render) ... ok
+test_archive_keeps_history (test_app.SmartDoseTest.test_archive_keeps_history) ... ok
+test_audio_assets (test_app.SmartDoseTest.test_audio_assets) ... ok
+test_auth_and_password_hash (test_app.SmartDoseTest.test_auth_and_password_hash) ... ok
+test_caregiver_email_with_mock_smtp (test_app.SmartDoseTest.test_caregiver_email_with_mock_smtp) ... ok
+test_csrf (test_app.SmartDoseTest.test_csrf) ... ok
+test_due_snooze_and_taken (test_app.SmartDoseTest.test_due_snooze_and_taken) ... ok
+test_duplicate_alarm_rejected (test_app.SmartDoseTest.test_duplicate_alarm_rejected) ... ok
+test_edit_disable_delete_alarm (test_app.SmartDoseTest.test_edit_disable_delete_alarm) ... ok
+test_ocr_printed_demo (test_app.SmartDoseTest.test_ocr_printed_demo) ... ok
+test_other_patient_cannot_access (test_app.SmartDoseTest.test_other_patient_cannot_access) ... ok
+test_predict (test_app.SmartDoseTest.test_predict) ... ok
+test_schedule_and_recurrence (test_app.SmartDoseTest.test_schedule_and_recurrence) ... ok
+test_settings (test_app.SmartDoseTest.test_settings) ... ok
+test_unconfirmed_then_missed (test_app.SmartDoseTest.test_unconfirmed_then_missed) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.671s
+
+OK
+
+Additional checks:
+- Local HTTP GET /login: 200 OK.
+- JavaScript syntax: passed (node --check).
+- Python syntax: passed (py_compile).
+- Printed demo OCR extracted "DemoMed" and "25 mg" correctly.
+- 6 bundled male/female+ringtone WAV assets validated.
+- Browser rendering/audio playback not tested: Chromium executable unavailable and browser download blocked.
+- SMTP tested with a mock, not a real email.

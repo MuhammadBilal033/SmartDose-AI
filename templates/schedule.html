@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Schedule alarms{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow teal">STEP 2 OF 2</div><h1>Set your medicine alarms</h1><p class="muted">Choose {{ draft.frequency }} daily reminder time{{ 's' if draft.frequency!=1 else '' }} that match your prescription.</p></div></div>
+<div class="wide-narrow"><section class="panel"><div class="panel-header"><h2>Daily alarm times</h2><span class="status pending">{{ draft.frequency }} per day</span></div>
+<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for i in range(draft.frequency) %}<div class="alarm-input"><div class="stat-icon teal">◷</div><label class="grow">Alarm {{ i+1 }}<input type="time" name="alarm_time" required value="{{ request.form.getlist('alarm_time')[i] if request.form.getlist('alarm_time')|length>i else '' }}"></label></div>{% endfor %}
+<div class="notice">Alarms repeat daily from {{ draft.start_date }} to {{ draft.end_date }}. Times already passed today won't be backfilled.</div>
+<label class="check"><input type="checkbox" name="verified" required> These times match my verified prescription.</label>
+<button class="primary" type="submit">Save medicine and alarms</button><a class="muted" href="{{ url_for('add_medicine') }}">← Return to medicine entry</a></form></section>
+<section class="panel support-panel"><div class="stat-icon teal">✚</div><h2>{{ draft.name }}</h2><p class="muted">{{ draft.dosage }} · {{ draft.food }}</p><hr><h3>Reminder sound</h3><p class="muted">{{ patient.ringtone|title }} ringtone · {{ patient.voice|title }} voice preference.</p><button class="outline" type="button" id="preview-saved">Preview reminder</button><p class="small muted">Change voice or ringtone later in Settings.</p><a href="{{ url_for('settings') }}">Reminder settings →</a></section></div>
+{% endblock %}

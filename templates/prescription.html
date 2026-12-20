@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Scan prescription{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Scan a prescription</h1><p class="muted">Upload a clear prescription image to extract editable text.</p></div></div>
+<div class="wide-narrow"><section class="panel"><h2>Upload prescription</h2><p class="muted">JPEG, PNG, WEBP, BMP or TIFF · maximum 6 MB</p>
+<form method="post" enctype="multipart/form-data" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="upload-area"><span class="upload-symbol">▤</span><strong>Select prescription image</strong><input id="scan-file" type="file" name="prescription" accept="image/*" required></label>
+<img id="scan-preview" class="scan-preview" alt="Selected prescription preview" hidden>
+<button class="primary" type="submit">Extract text</button></form>
+{% if not ocr_ready %}<div class="notice">Tesseract is not installed or not detected. Install it using the README instructions, or <a href="{{ url_for('add_medicine') }}">enter details manually</a>.</div>{% endif %}</section>
+<section class="panel support-panel"><div class="stat-icon blue">▤</div><h2>How scanning works</h2><ol class="muted steps"><li>Choose a clear, well-lit image.</li><li>Local OCR extracts text.</li><li>Verify and correct all fields.</li><li>Choose alarm times separately.</li></ol><div class="notice">OCR cannot reliably read handwritten prescriptions. Do not rely on it for medicine or dosage decisions.</div></section></div>
+{% endblock %}

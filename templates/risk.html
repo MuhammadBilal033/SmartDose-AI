@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}AI risk predictor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow teal">DECISION TREE CLASSIFIER</div><h1>AI risk predictor</h1><p class="muted">Explore medication non-adherence patterns with a trained classroom model.</p></div></div>
+<div class="wide-narrow"><section class="panel"><h2>Enter missed-dose information</h2>
+<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Medicine name<input name="name" maxlength="120" required value="{{ selected.get('name','') }}" placeholder="Verified medicine name"></label>
+<label>Prescribed dosage<input name="dosage" maxlength="120" required value="{{ selected.get('dosage','') }}" placeholder="As prescribed"></label>
+<div class="form-grid"><label>Patient age<input type="number" value="{{ patient.age }}" readonly></label><label>Prescribed daily doses<input name="daily" type="number" min="1" max="6" required value="{{ selected.get('daily','') }}"></label></div>
+<label>Total missed doses<input name="missed" min="0" max="84" type="number" required value="{{ selected.get('missed','') }}"></label>
+<label>Days with missed doses (within 14 days)<input name="days" min="0" max="14" type="number" required value="{{ selected.get('days','') }}"></label>
+<button class="primary" type="submit">◇ Predict adherence risk</button></form>
+<p class="small muted">The model uses daily frequency, missed count and affected days. Medicine name, dosage and age are context only; they are not used to estimate medical harm.</p>
+</section><section class="panel support-panel risk-result">{% if result %}<div class="risk-symbol {{ result|lower }}">◇</div><div class="eyebrow">DEMO PREDICTION</div><h2 class="risk-{{ result|lower }}">{{ result }} adherence risk</h2><p class="muted">{{ selected.name }} · {{ selected.dosage }}</p><p>This is the class predicted by the trained Decision Tree for {{ selected.missed }} missed dose(s) across {{ selected.days }} day(s).</p>{% else %}<div class="stat-icon purple">◇</div><h2>Prediction results</h2><p class="muted">Complete the form to run the trained model and view a Low, Medium or High adherence-risk category.</p>{% endif %}<div class="notice">Synthetic training data only. This is not a clinical risk assessment or medication advice. Contact a qualified professional for questions about missed doses.</div></section></div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode=='register' else 'Sign in' }}{% endblock %}
+{% block content %}
+<div class="auth-layout">
+<section class="auth-illustration">
+<a class="brand auth-brand" href="{{ url_for('login') }}"><span class="brand-icon">✚</span><span>SmartDose AI<small>Medication management</small></span></a>
+<div class="auth-message"><span class="eyebrow">SMARTER DAILY ROUTINES</span><h1>Feel more organized, one dose at a time.</h1><p>Manage verified prescriptions, set personalized voice reminders, and keep a record of your medicine routine.</p>
+<div class="showcase">
+<div class="showcase-header"><span class="showcase-icon">◷</span><div><strong>Medicine reminders</strong><small>Personalized to your schedule</small></div><span class="pill-tag">Ready</span></div>
+<div class="showcase-row"><div class="mini-pill">✚</div><div><strong>Your first reminder</strong><small>Choose your prescribed time</small></div><span class="showcase-time">Daily</span></div>
+<div class="showcase-row"><div class="mini-pill blue">↺</div><div><strong>Medication history</strong><small>Track your confirmations</small></div><span class="check-mark">✓</span></div>
+</div>
+</div>
+<div class="auth-credit">Air University · BSCS-5B · Artificial Intelligence Project</div>
+</section>
+<section class="auth-form">
+<div class="auth-inner">
+<span class="eyebrow teal">PATIENT PORTAL</span><h2>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h2><p class="muted">{{ 'Set up your personal medication profile.' if mode=='register' else 'Sign in to access your medicines and reminders.' }}</p>
+<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if mode=='register' %}
+<label>Full name<input name="name" placeholder="Your full name" maxlength="80" autocomplete="name" required value="{{ request.form.get('name','') }}"></label>
+<label>Age<input name="age" type="number" min="1" max="120" placeholder="Your age" required value="{{ request.form.get('age','') }}"></label>
+{% endif %}
+<label>Email address<input name="email" type="email" placeholder="name@example.com" required maxlength="150" autocomplete="email" value="{{ request.form.get('email','') }}"></label>
+<label>Password<input name="password" type="password" minlength="{{ 8 if mode=='register' else 1 }}" maxlength="128" placeholder="{{ 'At least 8 characters' if mode=='register' else 'Enter your password' }}" autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}" required></label>
+<button class="primary full" type="submit">{{ 'Create patient profile' if mode=='register' else 'Sign in' }} <span aria-hidden="true">→</span></button>
+</form>
+<p class="center muted">{{ 'Already registered?' if mode=='register' else 'New to SmartDose?' }} <a href="{{ url_for('login' if mode=='register' else 'register') }}">{{ 'Sign in' if mode=='register' else 'Create an account' }}</a></p>
+<p class="small muted auth-note">Classroom prototype. Use fictional patient data during testing.</p>
+</div></section></div>
+{% endblock %}
